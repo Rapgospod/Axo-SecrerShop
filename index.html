@@ -285,6 +285,25 @@ footer a:hover{color:var(--paper)}
 .cover svg,.cover img,.cover video,.lot{position:absolute;top:0;left:0;width:100%;height:100%}
 .lot canvas{position:absolute;top:0;left:0;width:100%!important;height:100%!important}
 .cover.stk img{object-fit:contain;padding:8%}
+/* таймер скидки */
+.saleline{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px;font-weight:800;color:#fff}
+.saleline .live,.salebanner .live{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:none;animation:pulse2 1.6s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(255,162,60,.7)}70%{box-shadow:0 0 0 9px rgba(255,162,60,0)}100%{box-shadow:0 0 0 0 rgba(255,162,60,0)}}
+.saleline b,.salebanner b{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.02em;padding:3px 12px;border-radius:999px;background:var(--grad-hot);color:#2a1030;white-space:nowrap}
+.salebanner{margin-top:22px;padding:14px 18px;border-radius:18px;border:1px solid rgba(255,162,60,.5);background:linear-gradient(120deg,rgba(255,143,184,.16),rgba(255,162,60,.14));display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:800;font-size:15px}
+.sale-ended .saleline .live,.sale-ended .salebanner .live{animation:none;background:var(--muted)}
+.sale-ended .saleline b,.sale-ended .salebanner b{background:rgba(255,255,255,.14);color:var(--paper)}
+.sale-ended .salebanner{border-color:var(--line);background:rgba(255,255,255,.04)}
+.sale-ended .packtoggle .hot{animation:none;filter:grayscale(.7)}
+.pack.ended{opacity:.78}
+.pack.ended:hover{transform:none;box-shadow:none}
+.pack.ended h3{position:relative;width:fit-content}
+.pack.ended h3::after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:4px;border-radius:3px;background:var(--pink);transform:rotate(-3deg)}
+.pack.ended .pr b,.pack.ended .pr s{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--pink)}
+.pack .pr em.gray{background:rgba(255,255,255,.14);color:var(--paper)}
+.pack .btn:disabled{cursor:not-allowed;background:rgba(255,255,255,.08);color:var(--muted);box-shadow:none;transform:none;filter:none}
+.saleline .live{display:none}
+.sale-ended .saleline{display:none}
 </style>
 </head>
 <body>
@@ -323,7 +342,7 @@ footer a:hover{color:var(--paper)}
       <a class="btn big ghost" href="https://t.me/axoportfolio" target="_blank" rel="noopener" data-i="hero_portfolio">Портфолио в Telegram</a>
     </div>
     <ul class="chips">
-      <li><a href="#packs"><span class="hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2c.3 3-1.2 4.6-2.6 6.2C9.6 9.7 8 11.3 8 14a4 4 0 0 0 8 0c0-1-.3-1.9-.8-2.7 2.3 1.2 3.8 3.5 3.8 6A7 7 0 0 1 5 17.5C5 13 8.5 11 10 8c.9-1.8 1-3.8 3.5-6z"/></svg>HOT</span><span data-i="chip_packs">Стартовые наборы со скидкой</span></a></li>
+      <li><a href="#packs"><span class="hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2c.3 3-1.2 4.6-2.6 6.2C9.6 9.7 8 11.3 8 14a4 4 0 0 0 8 0c0-1-.3-1.9-.8-2.7 2.3 1.2 3.8 3.5 3.8 6A7 7 0 0 1 5 17.5C5 13 8.5 11 10 8c.9-1.8 1-3.8 3.5-6z"/></svg>HOT</span><span data-i="chip_packs" id="chipPacks">Стартовые наборы со скидкой</span></a></li>
       <li data-i="chip_1">Стикеры PNG и TGS</li>
       <li data-i="chip_2">Эмодзи шаблонные и кастомные</li>
       <li data-i="chip_3">Spine для игр</li>
@@ -349,11 +368,12 @@ footer a:hover{color:var(--paper)}
   <section id="packs">
     <button class="packtoggle" id="packtoggle" type="button" aria-expanded="false" aria-controls="packbody">
       <span class="hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2c.3 3-1.2 4.6-2.6 6.2C9.6 9.7 8 11.3 8 14a4 4 0 0 0 8 0c0-1-.3-1.9-.8-2.7 2.3 1.2 3.8 3.5 3.8 6A7 7 0 0 1 5 17.5C5 13 8.5 11 10 8c.9-1.8 1-3.8 3.5-6z"/></svg>HOT</span>
-      <span class="pt-main"><b data-i="packs_h">Стартовые наборы</b><small data-i="packs_sub">6 готовых пакетов со скидкой, экономия до $65</small></span>
+      <span class="pt-main"><b data-i="packs_h">Стартовые наборы</b><small data-i="packs_sub" id="packsSub">6 готовых пакетов со скидкой, экономия до $65</small><span class="saleline" id="saleline"><i class="live"></i><span id="saletxt"></span><b id="saletime"></b></span></span>
       <span class="pt-cta"><span id="ptlabel">Смотреть наборы</span><i class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
     </button>
     <div class="packbody" id="packbody">
       <div class="inner">
+        <div class="salebanner" id="salebanner"></div>
         <div class="packs" id="packgrid"></div>
         <div class="packgo">
           <span data-i="packs_note">Скидка для новых клиентов уже включена. Дополнительные услуги оплачиваются отдельно, индивидуальные пожелания обсуждаются отдельно.</span>
@@ -461,6 +481,11 @@ footer a:hover{color:var(--paper)}
 <script>
 (function(){
   var MANAGER="Rapgospod";
+  /* Конец скидки на стартовые наборы. Таймер у всех посетителей считает до этого момента.
+     Формат: ГГГГ-ММ-ДДTЧЧ:ММ:СС+часовой пояс (ниже Киев, +02:00 зимой, +03:00 летом). */
+  var SALE_END=new Date("2026-12-15T13:50:00+02:00");
+  function saleOn(){return Date.now()<SALE_END.getTime()}
+  var saleWasOn=saleOn();
   var LANGS=["en","uk","kk","be","ru","zh"];
   var IDX={ru:0,uk:1,en:2,kk:3,be:4,zh:5};
   var NAMES={en:"English",uk:"Українська",kk:"Қазақша",be:"Беларуская",ru:"Русский",zh:"中文"};
@@ -569,7 +594,13 @@ footer a:hover{color:var(--paper)}
     "bar_tg":["Написать в Telegram", "Написати в Telegram", "Message on Telegram", "Telegram-да жазу", "Напісаць у Telegram", "在 Telegram 联系"],
     "sub_l":["Упрощённые", "Спрощені", "Simplified", "Жеңілдетілген", "Спрошчаныя", "简化版"],
     "sub_p":["Статичные", "Статичні", "Static", "Статикалық", "Статычныя", "静态"],
-    "sub_ap":["Аватарка профиля", "Аватарка профілю", "Profile avatar", "Профиль аватары", "Аватарка профілю", "个人头像"]
+    "sub_ap":["Аватарка профиля", "Аватарка профілю", "Profile avatar", "Профиль аватары", "Аватарка профілю", "个人头像"],
+    "sale_left":["Осталось до конца скидок на стартовые наборы:", "Залишилось до кінця знижок на стартові набори:", "Time left on starter pack discounts:", "Бастапқы топтамалардағы жеңілдік аяқталуына қалды:", "Засталося да канца зніжак на стартавыя наборы:", "入门套餐优惠剩余时间："],
+    "sale_units":["д|ч|м|с", "д|г|хв|с", "d|h|m|s", "күн|сағ|мин|сек", "д|г|хв|с", "天|时|分|秒"],
+    "sale_end":["Скидка завершена", "Знижку завершено", "Discount ended", "Жеңілдік аяқталды", "Зніжка завершана", "优惠已结束"],
+    "sale_end_note":["Скоро появятся новые предложения", "Незабаром з'являться нові пропозиції", "New offers coming soon", "Жақында жаңа ұсыныстар шығады", "Хутка з'явяцца новыя прапановы", "新优惠即将推出"],
+    "chip_packs_end":["Стартовые наборы", "Стартові набори", "Starter packs", "Бастапқы топтамалар", "Стартавыя наборы", "入门套餐"],
+    "packs_sub_end":["Скидка завершена, новые предложения скоро", "Знижку завершено, нові пропозиції незабаром", "Discount ended, new offers coming soon", "Жеңілдік аяқталды, жаңа ұсыныстар жақында", "Зніжка завершана, новыя прапановы хутка", "优惠已结束，新优惠即将推出"]
   };
   function t(k){var a=D[k];return a?(a[LI]||a[2]):k}
   function L(a){return a[LI]||a[2]}
@@ -763,10 +794,11 @@ footer a:hover{color:var(--paper)}
   function renderPacks(){
     packgrid.innerHTML="";
     PACKS.forEach(function(pk,k){
-      var el=document.createElement("div");el.className="pack"+(packSel[k]?" on":"");el.id="pk"+k;el.style.setProperty("--c",pk.c);
+      var on=saleOn();
+      var el=document.createElement("div");el.className="pack"+(packSel[k]?" on":"")+(on?"":" ended");el.id="pk"+k;el.style.setProperty("--c",pk.c);
       el.innerHTML='<div class="tag"><i></i>'+t("pack_tag")+'</div><h3>'+pk.n+'</h3><ul>'+packItems(pk).map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'+
-        '<div class="pr"><b>$'+pk.p+'</b><s>$'+pk.old+'</s><em>−$'+(pk.old-pk.p)+'</em></div>'+
-        '<button class="btn" type="button" data-pack="'+k+'">'+(packSel[k]?t("pack_in"):t("pack_pick"))+'</button>';
+        '<div class="pr"><b>$'+pk.p+'</b><s>$'+pk.old+'</s>'+(on?'<em>−$'+(pk.old-pk.p)+'</em>':'<em class="gray">'+t("sale_end")+'</em>')+'</div>'+
+        (on?'<button class="btn" type="button" data-pack="'+k+'">'+(packSel[k]?t("pack_in"):t("pack_pick"))+'</button>':'<button class="btn" type="button" disabled>'+t("sale_end")+'</button>');
       packgrid.appendChild(el);
     });
     goLabel();
@@ -809,7 +841,7 @@ footer a:hover{color:var(--paper)}
     return msg;
   }
   packgrid.addEventListener("click",function(e){
-    var b=e.target.closest("button[data-pack]");if(!b)return;
+    var b=e.target.closest("button[data-pack]");if(!b||!saleOn())return;
     var k=b.dataset.pack;packSel[k]=!packSel[k];
     $("pk"+k).classList.toggle("on",!!packSel[k]);
     b.textContent=packSel[k]?t("pack_in"):t("pack_pick");
@@ -834,7 +866,29 @@ footer a:hover{color:var(--paper)}
     li.innerHTML='<button type="button" role="option" data-lang="'+code+'" aria-selected="false"><span>'+NAMES[code]+'</span></button>';
     langmenu.appendChild(li);
   });
+  function saleAttrs(){
+    var on=saleOn();
+    $("chipPacks").setAttribute("data-i",on?"chip_packs":"chip_packs_end");
+    $("packsSub").setAttribute("data-i",on?"packs_sub":"packs_sub_end");
+  }
+  function fmtLeft(ms){
+    var sec=Math.max(0,Math.floor(ms/1000)),d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),x=sec%60;
+    var u=t("sale_units").split("|");
+    function p(n){return (n<10?"0":"")+n}
+    return d+u[0]+" "+p(h)+u[1]+" "+p(m)+u[2]+" "+p(x)+u[3];
+  }
+  /* таймер скидки: обновляется каждую секунду, после конца перечёркивает наборы */
+  function updateSale(){
+    var on=saleOn();
+    var txt=on?t("sale_left"):t("sale_end"),time=on?fmtLeft(SALE_END.getTime()-Date.now()):t("sale_end_note");
+    $("saletxt").textContent=txt;$("saletime").textContent=time;
+    $("salebanner").innerHTML='<i class="live"></i><span>'+esc(txt)+'</span><b>'+esc(time)+'</b>';
+    document.body.classList.toggle("sale-ended",!on);
+    if(saleWasOn&&!on){saleWasOn=false;packSel={};applyStatic();renderPacks();compute()}
+  }
+  setInterval(updateSale,1000);
   function applyStatic(){
+    saleAttrs();
     [].forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=t(e.getAttribute("data-i"))});
     [].forEach.call(document.querySelectorAll("[data-ph]"),function(e){e.setAttribute("placeholder",t(e.getAttribute("data-ph")))});
   }
@@ -844,7 +898,7 @@ footer a:hover{color:var(--paper)}
     if(save){try{localStorage.setItem("axo-lang2",code)}catch(e){}}
     langcur.textContent=SHORT[code];
     [].forEach.call(langmenu.querySelectorAll("button"),function(b){b.setAttribute("aria-selected",b.dataset.lang===code)});
-    applyStatic();renderTabs();renderWorks();renderPacks();renderPrices();ptLabel();compute();
+    applyStatic();renderTabs();renderWorks();renderPacks();renderPrices();ptLabel();compute();updateSale();
   }
   function menu(open){langmenu.hidden=!open;langbtn.setAttribute("aria-expanded",open)}
   langbtn.onclick=function(e){e.stopPropagation();menu(langmenu.hidden)};
